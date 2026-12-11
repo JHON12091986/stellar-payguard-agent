@@ -1,20 +1,22 @@
 ﻿# Stellar PayGuard & Agent Policy Engine
 
-Guardrails programables y ejecucion verificable para pagos de agentes IA en **Stellar Testnet**.
+Programmable policy guardrails and verifiable transaction execution for autonomous AI agents on **Stellar Testnet**.
 
-## Endpoints principales
-- `GET /health`: Estado del servicio.
-- `POST /wallets/testnet`: Creacion y fondeo de cuentas en Stellar Testnet via Friendbot.
-- `GET /wallets/{public_key}`: Consulta de saldos y estado de cuenta en Testnet.
-- `POST /policy/evaluate`: Evaluacion de reglas de gasto, riesgo y trazabilidad antes de firmar.
-- `POST /payments/execute`: Ejecucion de pago en Stellar Testnet sujeta a validacion de politicas y registro de auditoria.
+## Endpoints
+- `GET /health`: Service health check.
+- `POST /wallets/testnet`: Creates and funds a new Stellar Testnet account via Friendbot.
+- `GET /wallets/{public_key}`: Inspects Testnet account status and balances.
+- `POST /policy/evaluate`: Evaluates amount limits, circular transfers, destination validity, and risk score before signing.
+- `POST /payments/execute`: Enforces policy checks before signing and submitting a Testnet payment, logging decisions to `audit_log.jsonl`.
 
-## Evidencia verificada en Stellar Testnet
-- **Transaccion confirmada:** `21fc4edc28c66baded60bcdb9133daa883544b38250347817e73ff92b881c472`
-- **Explorador:** https://stellar.expert/explorer/testnet/tx/21fc4edc28c66baded60bcdb9133daa883544b38250347817e73ff92b881c472
-- **Parametros:** `15.5` XLM, memo `FULL-ORBIT-01`, politica aprobada (`risk_score: 10`).
+## Verified Stellar Testnet Evidence
+- **Confirmed Transaction Hash:** `21fc4edc28c66baded60bcdb9133daa883544b38250347817e73ff92b881c472`
+- **Explorer Link:** https://stellar.expert/explorer/testnet/tx/21fc4edc28c66baded60bcdb9133daa883544b38250347817e73ff92b881c472
+- **Execution Details:** `15.5` XLM transfer with memo `FULL-ORBIT-01`, policy approved (`risk_score: 10`).
 
-## Ejecucion local y pruebas
-1. Crear y activar entorno virtual `.venv` e instalar dependencias.
-2. Ejecutar `pytest` para validar las reglas de politica.
-3. Levantar la API con `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`.
+## Local Setup & Verification
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+pytest -v
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
